@@ -105,6 +105,7 @@ add_headers_and_sources(clickhouse_common_io IO/Protobuf)
 add_headers_and_sources(clickhouse_common_io IO/S3)
 add_headers_and_sources(clickhouse_common_io IO/AzureBlobStorage)
 add_headers_and_sources(clickhouse_common_io Disks/ObjectStorages/AzureBlobStorage)
+add_headers_and_sources(clickhouse_common_io Disks/ObjectStorages/GCS)
 list (REMOVE_ITEM clickhouse_common_io_sources Common/malloc.cpp Common/AllocationInterceptors.cpp)
 
 
@@ -164,6 +165,10 @@ endif()
 if (TARGET ch_contrib::azure_sdk)
     add_headers_and_sources(dbms Disks/ObjectStorages/AzureBlobStorage)
     add_headers_and_sources(dbms IO/AzureBlobStorage)
+endif()
+
+if (TARGET ch_contrib::google_cloud_cpp)
+    add_headers_and_sources(dbms Disks/ObjectStorages/GCS)
 endif()
 
 if (TARGET ch_contrib::hdfs)
